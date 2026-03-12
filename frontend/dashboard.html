@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - NetPulse</title>
+    <link rel="stylesheet" href="./css/dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-mobile-toggle" id="sidebar-mobile-toggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+    </button>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-container">
+                    <div class="logo-icon">✈</div>
+                    <h1>NetPulse</h1>
+                </div>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active">
+                        <a href="dashboard.html">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="isp-dashboard.html">
+                            <i class="fas fa-globe"></i>
+                            <span>ISP Monitoring</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="port-dashboard.html">
+                            <i class="fas fa-ethernet"></i>
+                            <span>Port Monitoring</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="network-devices.html">
+                            <i class="fas fa-network-wired"></i>
+                            <span>Network Devices</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="environmental.html">
+                            <i class="fas fa-thermometer-half"></i>
+                            <span>Environmental</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="alerts-and-incidents.html">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <span>Alerts & Incidents</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="trends-and-forecasts.html">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Trends & Forecasts</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="reports.html">
+                            <i class="fas fa-file-alt"></i>
+                            <span>Reports</span>
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="settings.html">
+                            <i class="fas fa-cog"></i>
+                            <span>Settings</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebar-username">Loading...</span>
+                        <span class="user-role" id="sidebar-userrole">Admin</span>
+                    </div>
+                </div>
+                <a href="#" class="logout-btn" id="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="content-header">
+                <div class="header-title">
+                    <h2>NetPulse Dashboard</h2>
+                    <p>Welcome back, <span id="header-username">User</span>. Real-time system monitoring active.</p>
+                </div>
+                <div class="header-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search devices or alerts..." id="global-search">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge" id="header-alert-count">0</span>
+                    </div>
+                    <div class="date-display">
+                        <i class="fas fa-clock"></i>
+                        <span id="current-date-time">Loading...</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Data Center Details -->
+            <section class="section-header">
+                <div class="status-indicator"></div>
+                <h3>DATA CENTER DETAILS</h3>
+            </section>
+
+            <section class="kpi-section">
+                <!-- DC1 -->
+                <div class="kpi-card environmental" id="kpi-card-dc1">
+                    <div class="kpi-icon-square green">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-header-flex">
+                            <h4>Data Center 1 (DC1)</h4>
+                            <span class="status-pill offline" id="kpi-dc1-status">OFFLINE</span>
+                        </div>
+                        <div class="kpi-value-large" id="kpi-dc1-temp">--°C</div>
+                        <div class="kpi-subtitle" id="kpi-dc1-humidity">--% humidity</div>
+                        <div class="kpi-meta">IP: <span id="kpi-dc1-ip">NOT SET</span></div>
+                    </div>
+                </div>
+
+                <!-- DC2 -->
+                <div class="kpi-card environmental" id="kpi-card-dc2">
+                    <div class="kpi-icon-square green">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-header-flex">
+                            <h4>Data Center 2 (DC2)</h4>
+                            <span class="status-pill offline" id="kpi-dc2-status">OFFLINE</span>
+                        </div>
+                        <div class="kpi-value-large" id="kpi-dc2-temp">--°C</div>
+                        <div class="kpi-subtitle" id="kpi-dc2-humidity">--% humidity</div>
+                        <div class="kpi-meta">IP: <span id="kpi-dc2-ip">NOT SET</span></div>
+                    </div>
+                </div>
+
+                <!-- DR -->
+                <div class="kpi-card environmental" id="kpi-card-dr">
+                    <div class="kpi-icon-square yellow">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-header-flex">
+                            <h4>Disaster Recovery</h4>
+                            <span class="status-pill offline" id="kpi-dr-status">OFFLINE</span>
+                        </div>
+                        <div class="kpi-value-large" id="kpi-dr-temp">--°C</div>
+                        <div class="kpi-subtitle" id="kpi-dr-humidity">--% humidity</div>
+                        <div class="kpi-meta">IP: <span id="kpi-dr-ip">NOT SET</span></div>
+                    </div>
+                </div>
+
+                <!-- DR 2 (Backup) -->
+                <div class="kpi-card environmental" id="kpi-card-dr2">
+                    <div class="kpi-icon-square yellow">
+                        <i class="fas fa-temperature-high"></i>
+                    </div>
+                    <div class="kpi-content">
+                        <div class="kpi-header-flex">
+                            <h4>Disaster Recovery 2</h4>
+                            <span class="status-pill offline" id="kpi-dr2-status">OFFLINE</span>
+                        </div>
+                        <div class="kpi-value-large" id="kpi-dr2-temp">--°C</div>
+                        <div class="kpi-subtitle" id="kpi-dr2-humidity">--% humidity</div>
+                        <div class="kpi-meta">IP: <span id="kpi-dr2-ip">NOT SET</span></div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Critical Infrastructure Summary Section -->
+            <section class="important-infrastructure-section">
+                <div class="header-flex-row"
+                    style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                    <div class="section-header" style="margin-bottom: 0;">
+                        <h3><i class="fas fa-shield-alt"></i> CRITICAL INFRASTRUCTURE STATUS</h3>
+                    </div>
+                    <div class="db-status-badge" id="db-connection-status">
+                        <i class="fas fa-database"></i> Database: <span class="status-text"
+                            style="color: #10b981;">CONNECTED</span>
+                    </div>
+                </div>
+                <div class="important-devices-grid" id="important-devices-summary">
+                    <!-- Loaded dynamically via dashboard.js -->
+                    <div class="loading-placeholder">Searching for critical devices...</div>
+                </div>
+            </section>
+
+            <!-- Core & Distribution Switch Details -->
+            <section class="section-header">
+                <div class="status-indicator"></div>
+                <h3>CORE & DISTRIBUTION SWITCH DETAILS</h3>
+            </section>
+
+            <section class="metrics-row">
+                <!-- Critical Alerts -->
+                <div class="metric-card alert-card">
+                    <div class="metric-icon red">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-value red" id="metric-critical-alerts">5 Critical</div>
+                        <div class="metric-label">Alerts</div>
+                    </div>
+                </div>
+
+                <!-- Avg Memory -->
+                <div class="metric-card">
+                    <div class="progress-circle" id="metric-memory-circle" data-percent="45">
+                        <span>45%</span>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-label">Avg. Memory</div>
+                        <div class="metric-value" id="metric-avg-memory">45%</div>
+                    </div>
+                </div>
+
+                <!-- Avg Temp -->
+                <div class="metric-card">
+                    <div class="metric-icon orange">
+                        <i class="fas fa-thermometer-half"></i>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-label">Avg. Tempera...</div>
+                        <div class="metric-value" id="metric-avg-temp">32°C</div>
+                    </div>
+                </div>
+
+                <!-- Total Bandwidth 1 -->
+                <div class="metric-card">
+                    <div class="metric-icon-circle">
+                        <span>8.2</span>
+                        <small>Gbps</small>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-label">Total Bandwidth</div>
+                        <div class="metric-value" id="metric-bandwidth-1">8.2 Gbps</div>
+                    </div>
+                </div>
+
+                <!-- Total Bandwidth 2 -->
+                <div class="metric-card">
+                    <div class="metric-icon-circle green">
+                        <span>8.2</span>
+                        <small>Gbps</small>
+                    </div>
+                    <div class="metric-content">
+                        <div class="metric-label">Total Bandwidth</div>
+                        <div class="metric-value" id="metric-bandwidth-2">8.2 Gbps</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Device Tables Row -->
+            <section class="tables-row">
+                <!-- Core Devices Table -->
+                <div class="device-table-card">
+                    <div class="card-header">CORE DEVICES</div>
+                    <table class="clean-table" id="table-core-devices">
+                        <thead>
+                            <tr>
+                                <th>Core Devices</th>
+                                <th>CPU</th>
+                                <th>Temp</th>
+                                <th>Uplink</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Distribution Devices Table -->
+                <div class="device-table-card">
+                    <div class="card-header">DISTRIBUTION DEVICES</div>
+                    <table class="clean-table" id="table-dist-devices">
+                        <thead>
+                            <tr>
+                                <th>Dist-1</th>
+                                <th>CPU</th>
+                                <th>Memory</th>
+                                <th>Uplink</th>
+                                <th>PP1 OUT</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Access Switches Status -->
+            <section class="section-header">
+                <div class="status-indicator"></div>
+                <h3>ACCESS SWITCHES STATUS</h3>
+            </section>
+
+            <section class="bottom-panel">
+                <div class="device-table-card grow">
+                    <div class="card-header-flex">
+                        <span>CORE & DISTRIBUTION DEVICES</span>
+                        <div class="toggle-switch">
+                            <span>All Interfaces</span>
+                            <label class="switch">
+                                <input type="checkbox" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+                    <table class="clean-table" id="table-access-status">
+                        <thead>
+                            <tr>
+                                <th>Hostname</th>
+                                <th>CPU</th>
+                                <th>Temp</th>
+                                <th>Dell-</th>
+                                <th>Uplink</th>
+                                <th>Out</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="chart-container-large">
+                    <div class="chart-header">
+                        <span>Inb/Outb</span>
+                        <div class="chart-legend">
+                            <span class="legend-item"><span class="dot green"></span> Inbound</span>
+                            <span class="legend-item"><span class="dot blue"></span> Outbound</span>
+                        </div>
+                    </div>
+                    <div style="position: relative; flex: 1; min-height: 0; overflow: hidden;">
+                        <canvas id="trafficChartMain"></canvas>
+                    </div>
+                    <div class="chart-summary-table">
+                        <table class="mini-table" id="table-chart-summary">
+                            <thead>
+                                <tr>
+                                    <th>Interface</th>
+                                    <th>Inbound</th>
+                                    <th>Outbound</th>
+                                    <th>Total</th>
+                                    <th>Utilization</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Populated by JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Application JavaScript -->
+    <script src="./js/config.js"></script>
+    <script src="./js/api.js"></script>
+    <script src="./js/websocket.js"></script>
+    <script src="./js/charts.js"></script>
+    <script src="./js/dashboard.js"></script>
+    <script src="./js/sidebar.js"></script>
+
+    <!-- Initialize Application -->
+    <script>
+        // Notification dropdown container (will be populated by JS)
+        const notifContainer = document.createElement('div');
+        notifContainer.id = 'notification-panel';
+        notifContainer.style.position = 'fixed';
+        notifContainer.style.top = '70px';
+        notifContainer.style.right = '20px';
+        notifContainer.style.width = '320px';
+        notifContainer.style.maxHeight = '60vh';
+        notifContainer.style.overflow = 'auto';
+        notifContainer.style.background = '#fff';
+        notifContainer.style.boxShadow = '0 8px 24px rgba(0,0,0,0.12)';
+        notifContainer.style.borderRadius = '8px';
+        notifContainer.style.display = 'none';
+        notifContainer.style.zIndex = '9999';
+        document.body.appendChild(notifContainer);
+
+        // Toggle notifications when bell clicked
+        document.addEventListener('DOMContentLoaded', () => {
+            const bell = document.querySelector('.notifications');
+            if (bell) {
+                bell.style.cursor = 'pointer';
+                bell.addEventListener('click', async (e) => {
+                    e.stopPropagation();
+                    if (notifContainer.style.display === 'none') {
+                        await showNotifications();
+                        notifContainer.style.display = 'block';
+                    } else {
+                        notifContainer.style.display = 'none';
+                    }
+                });
+
+                // Hide when clicking outside
+                document.addEventListener('click', (ev) => {
+                    if (!notifContainer.contains(ev.target) && !bell.contains(ev.target)) {
+                        notifContainer.style.display = 'none';
+                    }
+                });
+            }
+        });
+
+        async function showNotifications() {
+            notifContainer.innerHTML = '<div style="padding:12px">Loading notifications...</div>';
+
+            try {
+                // Fetch recent alerts (last 2 hours)
+                const resp = await apiFetch('/alerts/?hours=2');
+                if (!resp) {
+                    notifContainer.innerHTML = '<div style="padding:12px">Unable to load notifications</div>';
+                    return;
+                }
+                const data = await resp.json();
+                const alerts = Array.isArray(data) ? data : (data.results || []);
+
+                const items = alerts.map(a => `
+                    <div style="padding:10px 12px; border-bottom:1px solid #f1f1f1">
+                        <div style="font-weight:600">${a.title}</div>
+                        <div style="font-size:0.85rem; color:#6b7280">${a.severity.toUpperCase()} • ${new Date(a.created_at).toLocaleString()}</div>
+                        <div style="margin-top:6px; font-size:0.9rem">${a.description || ''}</div>
+                    </div>
+                `).join('');
+
+                notifContainer.innerHTML = `
+                    <div style="padding:12px; border-bottom:1px solid #eee; font-weight:700">Notifications</div>
+                    ${items || '<div style="padding:12px">No recent alerts</div>'}
+                    <div style="padding:8px; text-align:center"><button id="clear-notifs" class="btn small">Clear</button></div>
+                `;
+
+                document.getElementById('clear-notifs')?.addEventListener('click', () => {
+                    notifContainer.style.display = 'none';
+                });
+
+            } catch (err) {
+                console.error('Notification load error', err);
+                notifContainer.innerHTML = '<div style="padding:12px">Error loading notifications</div>';
+            }
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            // Start the dashboard application (simplified)
+            if (typeof initializeDashboard === 'function') {
+                initializeDashboard();
+            }
+
+            console.log('NetPulse Dashboard initialized successfully');
+        });
+    </script>
+</body>
+
+</html>
